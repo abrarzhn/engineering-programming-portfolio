@@ -1,0 +1,176 @@
+# ===========================================================
+# EE463 – Simulation Project (Fall 2025)
+# 28 nm NMOS
+# Simplified 28 nm LDD NMOS process in ATHENA + Id–Vg in ATLAS
+# Custom choices:
+#   - Gate length (W metal gate): 28 nm
+#   - Gate oxide (SiO2) thickness: 1.2 nm
+#   - LDD As implant energy: 1 keV
+#   - W metal gate (replacing TiN/TaN/TiN stack)
+# ===========================================================
+
+go athena
+
+# -----------------------------------------------------------
+# 1) Mesh definition (2D cross-section)
+#    x: 0 ~ 0.20 um
+#    y: 0 is surface, positive y into silicon
+#    Fine mesh under gate (around x = 0.10 um)
+# -----------------------------------------------------------
+line x loc=0.00  spac=0.01
+line x loc=0.05  spac=0.005
+line x loc=0.086 spac=0.001
+line x loc=0.100 spac=0.001
+line x loc=0.114 spac=0.001
+line x loc=0.20  spac=0.01
+
+line y loc=0.00 spac=0.001
+line y loc=0.02 spac=0.001
+line y loc=0.05 spac=0.005
+line y loc=0.10 spac=0.01
+
+# -----------------------------------------------------------
+# 2) Substrate initialization
+#    p-type Si, ~10 ohm-cm, <100>, 2D
+# -----------------------------------------------------------
+init silicon boron resistivity=10 orientation=100 two.d
+
+# -----------------------------------------------------------
+# 3) VTH adjust implant (boron)
+#    Light p-type implant near surface (global, simplified)
+# -----------------------------------------------------------
+implant boron dose=5.0e12 energy=20 tilt=0
+diffus time=10 temp=900 nitro
+
+# -----------------------------------------------------------
+# 4) Gate oxide formation (SiO2)
+#    Gate oxide thickness = 1.2 nm = 0.0012 um
+# -----------------------------------------------------------
+deposit oxide thick=0.0012
+
+# -----------------------------------------------------------
+# 5) Gate metal: Tungsten (W) replacing TiN/TaN/TiN
+#    50 nm = 0.05 um W on top of gate oxide
+# -----------------------------------------------------------
+deposit tungsten thick=0.05
+
+# -----------------------------------------------------------
+# 6) Pattern W gate
+#    Target gate length = 28 nm = 0.028 um
+#    Center gate at x = 0.10 um
+#    So left edge = 0.10 - 0.014 = 0.086 um
+#       right edge = 0.10 + 0.014 = 0.114 um
+# -----------------------------------------------------------
+etch tungsten right p1.x=0.114
+etch tungsten left  p1.x=0.086
+
+# Now W gate spans from x = 0.086 to x = 0.114  (28 nm wide)
+
+# -----------------------------------------------------------
+# 7) Lightly Doped Drain (LDD) implant
+#    Arsenic IIP, energy = 1 keV
+#    Dose chosen: 1e15 cm^-2
+#    This is simplified (no mask window), but gate shields channel
+# -----------------------------------------------------------
+implant arsenic dose=1.0e15 energy=1 tilt=0
+
+# -----------------------------------------------------------
+#  HALO (pocket) implant
+#    Boron, tilted, around S/D to control SCE
+# -----------------------------------------------------------
+implant boron dose=5.0e12 energy=25 tilt=30 rotation=90
+
+# -----------------------------------------------------------
+# 9) Spacer formation
+#    Oxide spacers ~30 nm on gate sidewalls (simplified)
+# -----------------------------------------------------------
+deposit oxide thick=0.03
+etch    oxide dry thick=0.03
+
+# -----------------------------------------------------------
+# 10) Deep Source / Drain implant
+#     Heavy As S/D implant
+# -----------------------------------------------------------
+implant arsenic dose=3.0e15 energy=5 tilt=0
+
+# -----------------------------------------------------------
+# 11) Dopant activation anneal
+#     High-temperature nitro ambient (simplified)
+# -----------------------------------------------------------
+method fermi compress
+diffus time=5 temp=1000 nitro
+# -----------------------------------------------------------
+# 12) Define electrodes
+#     Gate: on W gate
+#     Source: left diffusion
+#     Drain: right diffusion
+#     y ≈ 0 is the surface; use small positive y so we are in the material
+# -----------------------------------------------------------
+electrode name=gate   x=0.10 y=0.001
+electrode name=source x=0.03 y=0.001
+electrode name=drain  x=0.17 y=0.001
+
+# -----------------------------------------------------------
+# 13) Save final process structure for ATLAS
+# -----------------------------------------------------------
+structure outfile=nmos28_Q1.str
+
+# Optional (in DeckBuild, you can uncomment and run to check):
+# tonyplot nmos28_Q1.str
+
+# ===========================================================
+# ATLAS device simulation
+# ===========================================================
+
+go atlas
+
+# -----------------------------------------------------------
+# 14) Import ATHENA structure
+# -----------------------------------------------------------
+mesh infile=nmos28_Q1.str
+
+# -----------------------------------------------------------
+# 15) Device models
+#     cvt: concentration-dependent mobility model
+#     srh: Shockley-Read-Hall recombination
+# -----------------------------------------------------------
+models cvt srh
+
+# -----------------------------------------------------------
+# 16) Gate contact properties
+#     Use W gate work function ~ 4.5 eV
+# -----------------------------------------------------------
+contact name=gate workf=4.5
+
+# Fixed interface charge (example value)
+interface qf=3e10
+
+# -----------------------------------------------------------
+# 17) Initial solution
+# -----------------------------------------------------------
+solve init
+
+# -----------------------------------------------------------
+# 18) Id–Vg at Vd = 1.0 V
+#     (As in project instruction snippet: Vd = 1 V)
+#     Here I sweep Vg from -0.5 V to 1.2 V
+# -----------------------------------------------------------
+solve vdrain=1.0
+log outfile=IdVg_Vd1.log
+solve name=gate vgate=-0.5 vfinal=1.2 vstep=0.05
+
+# You can extract Vth manually from this curve in TonyPlot.
+
+# -----------------------------------------------------------
+# 19) Example Id–Vd at Vg = 0.8 V (optional)
+# -----------------------------------------------------------
+solve vgate=0.8 vdrain=0.0
+log outfile=IdVd_Vg0p8.log
+solve name=drain vdrain=0.0 vfinal=1.2 vstep=0.05
+
+# After this, you can open:
+#  - nmos28_Q1.str        (structure)
+#  - IdVg_Vd1.log         (Id–Vg)
+#  - IdVd_Vg0p8.log       (Id–Vd, optional)
+
+quit
