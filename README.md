@@ -8,7 +8,7 @@ I develop technical systems that connect machine learning, physical hardware and
 
 ## Featured live product
 
-EdgeBench v2 combines Qualcomm timing analysis and LLM prompt sweeps with direct llama.cpp and vLLM benchmark import, metric-specific comparisons and reusable SVG/CSV reports. The app includes 366 historical KAIST measurements, a clearly labeled synthetic comparison demo, and 34 analytical regression tests.
+[EdgeBench v2](https://abrarzhn.github.io/edgebench/) ([source and tests](https://github.com/abrarzhn/edgebench)) combines Qualcomm timing analysis and LLM prompt sweeps with direct llama.cpp and vLLM benchmark import, metric-specific comparisons and reusable SVG/CSV reports. The app includes 366 historical KAIST measurements, a clearly labeled synthetic comparison demo, and 34 analytical regression tests.
 
 ## Project highlights
 
