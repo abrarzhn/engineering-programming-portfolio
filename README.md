@@ -8,7 +8,7 @@ I develop technical systems that connect machine learning, physical hardware and
 
 ## Featured live product
 
-[**EdgeBench — interactive inference benchmark analyzer**](https://abrarzhn.github.io/edgebench/) is a standalone, browser-local engineering tool for researchers and ML systems engineers. It imports CSV, QNN profiler data, and Genie JSON/JSONL; compares latency distributions and prompt sweeps; and exports reproducible reports. Includes 366 original historical device measurements and 22 automated tests. [Source and reproducibility](https://github.com/abrarzhn/edgebench).
+EdgeBench v2 combines Qualcomm timing analysis and LLM prompt sweeps with direct llama.cpp and vLLM benchmark import, metric-specific comparisons and reusable SVG/CSV reports. The app includes 366 historical KAIST measurements, a clearly labeled synthetic comparison demo, and 34 analytical regression tests.
 
 ## Project highlights
 
