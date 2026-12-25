@@ -18,7 +18,7 @@ My separate [industrial acoustic anomaly detection capstone](https://github.com/
 
 ## EdgeForm: AI that runs on an edge device
 
-EdgeForm uses a person detector and pose estimator on the Qualcomm HTP accelerator of a physical RUBIK Pi 3. A confidence-aware CPU pipeline tracks the ROI, counts movements, measures range and tempo, and compares later repetitions with a personal reference.
+I designed and deployed EdgeForm's core computer vision pipeline on a physical RUBIK Pi 3, running person detection and pose estimation on the Qualcomm HTP accelerator. I developed the movement analysis, confidence-aware tracking and recovery, and adaptive inference scheduler. The pipeline counts repetitions, measures range and tempo, and compares subsequent movements with a personal reference.
 
 The project's adaptive detector schedule was compared with fixed inference on identical recordings on the same board. The system retained the same completed counts and two incomplete attempts while substantially reducing detector work.
 
@@ -31,10 +31,10 @@ The benchmark excludes startup, display, network and camera latency. Each mode r
 
 [Scheduler](edge-ai/scheduler.py) · [Accelerator benchmark](edge-ai/scheduling/benchmark.py) · [Tensor transport](edge-ai/scheduling/tensor_runtime.py) · [Movement analysis](edge-ai/movement.py) · [Verification checks](edge-ai/README.md)
 
-## Scope and attribution
+## Source and reproducibility
 
 This is a curated portfolio of completed work. It excludes course-provided starter toolboxes, proprietary teaching datasets, pretrained weights, private footage and course materials. Code that depends on those materials is explicitly identified. The numerical results are from the documented original project runs; they are not represented as fresh end-to-end reproductions here.
 
-EdgeForm was a KAIST Team 10 project. I was the primary system developer, technical lead and final deliverables lead, responsible for the core vision pipeline, physical deployment, movement analysis, scheduling and verification. The team also developed other components, including the 3D visualization and coach; those are not included as standalone individual work here. Generative AI assisted with implementation, debugging, evaluation and documentation. The other projects are coursework implementations, not claims to have invented standard algorithms.
+The EdgeForm code showcases my technical contributions; separately developed team components, including the visualization and coaching interface, are outside its scope. Development and testing included AI-assisted workflows.
 
 The repository is provided for portfolio review. Third-party dependencies, algorithms and assets retain their applicable terms.
