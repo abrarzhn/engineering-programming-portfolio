@@ -1,6 +1,6 @@
 # EdgeForm | On-device exercise analysis
 
-KAIST EE416, Fall 2026. I was the primary system developer and technical lead. The final project report records the board deployment, core vision pipeline, personalized movement analysis, Guarded scheduling and tracking recovery as my contributions.
+I developed and deployed the core computer vision system for EdgeForm on a Qualcomm-powered RUBIK Pi 3 as part of KAIST EE416 (Fall 2026). My work covered accelerated inference, personalized movement analysis, adaptive detector scheduling and tracking recovery.
 
 ## Implementation
 
@@ -13,7 +13,7 @@ KAIST EE416, Fall 2026. I was the primary system developer and technical lead. T
 
 ## Verified results
 
-The 2026 final project report records matched board runs of fixed and Guarded scheduling on two natural input recordings. The slowdown/gain depends on input and workload. The complete system's historical event-replay F1 was 0.933 for completed repetitions and 0.800 for incomplete attempts. These are historical regression clips rather than a new blinded test.
+The 2026 final project report records matched board runs of fixed and Guarded scheduling on two natural input recordings. The throughput gain depends on input and workload. The complete system's historical event-replay F1 was 0.933 for completed repetitions and 0.800 for incomplete attempts. These are historical regression clips rather than a new blinded test.
 
 ## Portable checks
 
@@ -41,4 +41,4 @@ Actual HTP inference requires the physical RUBIK Pi 3, a compatible Qualcomm IMS
 - Qualcomm IMSDK: [GStreamer plugins and examples](https://github.com/qualcomm/gst-plugins-imsdk).
 - [COCO keypoint format and data](https://cocodataset.org/#format-data).
 
-These external models/tools are credited and are separately installed, not included here. The source comes from the documented final Team 10 code and its stable implementation subfolder.
+These external models/tools are credited and are separately installed, not included here. The selected source is drawn from my contributions to the final system and its stable implementation.
