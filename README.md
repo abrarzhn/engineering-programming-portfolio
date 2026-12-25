@@ -6,6 +6,10 @@ Mohammad Abrar Zahin | KAIST, Electrical Engineering & Business and Technology M
 
 I develop technical systems that connect machine learning, physical hardware and analytical decision-making. This portfolio brings together selected implementations from my KAIST projects and their measured results.
 
+## Featured live product
+
+[**EdgeBench — interactive inference benchmark analyzer**](https://abrarzhn.github.io/edgebench/) is a standalone, browser-local engineering tool for researchers and ML systems engineers. It imports CSV, QNN profiler data, and Genie JSON/JSONL; compares latency distributions and prompt sweeps; and exports reproducible reports. Includes 366 original historical device measurements and 22 automated tests. [Source and reproducibility](https://github.com/abrarzhn/edgebench).
+
 ## Project highlights
 
 | Project | Result | Explore |
