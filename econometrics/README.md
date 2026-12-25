@@ -7,3 +7,7 @@ The input CPS ASEC teaching dataset contained 15,788 person-year observations. T
 [Source](panel_analysis.py)
 
 Dependencies: pandas, NumPy, SciPy, statsmodels and Matplotlib. The original dataset is not redistributed, so the script requires a separately authorized input with the expected schema; it is not rerun on the historical data in this portfolio edition.
+
+## Business data modelling
+
+See also the [credit-account model comparison](credit-models/), with actual Python source and aggregate results from 9,000 accounts.

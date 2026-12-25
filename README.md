@@ -1,40 +1,52 @@
-# Engineering Programming Portfolio
+# Applied AI & Engineering Programming Portfolio
 
-Mohammad Abrar Zahin | KAIST, B.S. Electrical Engineering and Business & Technology Management
+Mohammad Abrar Zahin | KAIST, Electrical Engineering & Business and Technology Management
 
-Selected technical implementations from university projects, spanning embedded AI, computer vision, computational optics, applied statistics and semiconductor simulation. Each project below includes actual code from the original work, not just a project description.
+I develop technical systems that connect machine learning, physical hardware and analytical decision-making. This portfolio brings together selected implementations from my KAIST projects and their measured results.
 
-## Featured projects
+## Project highlights
 
-| Project | Selected result | Code |
+| Project | Result | Explore |
 |---|---|---|
-| EdgeForm: embedded exercise analysis | 2.17× matched squat throughput; 79.94% fewer detector calls across two natural recordings | [Edge AI](edge-ai/) |
-| Computational imaging | Measured point-spread function; U-Net reconstruction 25.17 dB PSNR vs. 23.85 dB Wiener filtering | [Imaging notebook](imaging/computational_imaging_excerpts.ipynb) |
-| VR optics and stereo projection | Calibrated lens projection and radial predistortion; numerical checks of projection geometry | [VR projection](imaging/vr_optics.py) |
-| Econometric panel analysis | Checked 15,788 person-years and retained 15,766 valid observations; robust and clustered regression, within-person estimation | [Panel analysis](econometrics/panel_analysis.py) |
-| 28 nm NMOS simulation | Scripted 2D process fabrication, transistor structure, and electrical sweeps | [TCAD deck](semiconductor/28nm_nmos.in) |
+| EdgeForm computer vision | 2.17× squat-processing throughput; 79.94% fewer detector calls across two recordings | [Source and benchmark](edge-ai/) |
+| Qualcomm HTP inference | 1.89 ms average latency, 359.03 inferences/s on physical RUBIK Pi 3 | [Profiling code and original timing traces](hardware-benchmark/) |
+| Computational imaging | U-Net reconstruction reached 25.17 dB PSNR vs 23.85 dB Wiener filtering | [Notebook](imaging/) |
+| VR optics | Calibrated binocular projection and radial distortion correction | [Projection geometry](imaging/vr_optics.py) |
+| Wage panel analysis | 15,766 validated person-year observations; pooled and within-person estimates | [Python analysis](econometrics/) |
+| Credit-account modelling | Compared binary-choice and censored/selection models using 9,000 accounts | [Model implementation](econometrics/credit-models/) |
+| Semiconductor simulation | Scripted a complete 28 nm NMOS process/device simulation | [TCAD deck](semiconductor/) |
 
-My separate [industrial acoustic anomaly detection capstone](https://github.com/abrarzhn/industrial-acoustic-anomaly-detection) contains the machine-fault detection implementation, evaluation evidence and portable tests. Its frozen system reached 97.83% ROC-AUC on a historical DCASE official evaluation cohort.
+### Flagship project: industrial acoustic anomaly detection
 
-## EdgeForm: AI that runs on an edge device
+My independent [machine-fault detection capstone](https://github.com/abrarzhn/industrial-acoustic-anomaly-detection) achieved 97.83% ROC-AUC and 93.65% standardized partial AUC on a historical official DCASE evaluation cohort of 7,103 recordings. It includes selected ML source, documented experiments and a separately runnable test suite.
 
-I designed and deployed EdgeForm's core computer vision pipeline on a physical RUBIK Pi 3, running person detection and pose estimation on the Qualcomm HTP accelerator. I developed the movement analysis, confidence-aware tracking and recovery, and adaptive inference scheduler. The pipeline counts repetitions, measures range and tempo, and compares subsequent movements with a personal reference.
+## EdgeForm: AI on a physical edge device
 
-The project's adaptive detector schedule was compared with fixed inference on identical recordings on the same board. The system retained the same completed counts and two incomplete attempts while substantially reducing detector work.
+I developed and deployed EdgeForm's core vision pipeline on RUBIK Pi 3, including Qualcomm-accelerated inference, personalized movement analysis, adaptive detector scheduling, tracking recovery and verification.
 
-| Recorded movement | Fixed FPS | Guarded FPS | Fixed detector calls | Guarded calls |
-|---|---:|---:|---:|---:|
-| Squat | 10.96 | 23.74 | 712 | 143 |
-| Curl | 13.48 | 21.70 | 1,347 | 270 |
+![Measured throughput and detector-invocation counts for EdgeForm](assets/edgeform-benchmark.svg)
 
-The benchmark excludes startup, display, network and camera latency. Each mode ran once per recording; this is a controlled engineering result, not a general live-camera or medical claim.
+The Guarded scheduler reduced calls from 2,059 to 413 across two natural recordings while preserving completed counts and two incomplete attempts. Throughput rose from 10.96 to 23.74 FPS for the squat recording and 13.48 to 21.70 FPS for the curl recording. The comparison uses identical recordings on the same board, excludes camera/display/startup latency, and is based on one run per mode.
 
-[Scheduler](edge-ai/scheduler.py) · [Accelerator benchmark](edge-ai/scheduling/benchmark.py) · [Tensor transport](edge-ai/scheduling/tensor_runtime.py) · [Movement analysis](edge-ai/movement.py) · [Verification checks](edge-ai/README.md)
+[Adaptive scheduler](edge-ai/scheduler.py) · [Native accelerator transport](edge-ai/scheduling/tensor_runtime.py) · [Movement analysis](edge-ai/movement.py) · [Portable demonstration](edge-ai/demo.py)
 
-## Source and reproducibility
+## Hardware acceleration: quantized model deployment
 
-This is a curated portfolio of completed work. It excludes course-provided starter toolboxes, proprietary teaching datasets, pretrained weights, private footage and course materials. Code that depends on those materials is explicitly identified. The numerical results are from the documented original project runs; they are not represented as fresh end-to-end reproductions here.
+![QNN latency and throughput across host CPU and board HTP runs](assets/htp-benchmark.svg)
 
-The EdgeForm code showcases my technical contributions; separately developed team components, including the visualization and coaching interface, are outside its scope. Development and testing included AI-assisted workflows.
+I compiled and deployed a quantized Fashion-MNIST classifier, then verified the physical Qualcomm accelerator run using execution traces, input hashes and output tensors. All three backends processed the same 100 test inputs. The HTP retained 82% top-1 accuracy in this sample. Host CPU and HTP are different hardware and I/O environments, so this is a comparison of measured deployments rather than a same-device speedup.
 
-The repository is provided for portfolio review. Third-party dependencies, algorithms and assets retain their applicable terms.
+The published profiler CSVs preserve all 300 NETRUN execution events. Run [audit_profiles.py](hardware-benchmark/audit_profiles.py) to recompute the latency and throughput statistics directly.
+
+## Run the portable verification suite
+
+```bash
+python -m pip install -r requirements-review.txt
+python scripts/verify.py
+```
+
+The suite passed 39 regression tests, reproduced all archived timing statistics and checked the optics calculations. It also illustrates personalized movement feedback using synthetic pose traces. It requires neither a physical board nor the original training datasets.
+
+## Implementation scope
+
+The source represents work completed during my degree, with new review-oriented demos and verification entry points clearly identified. The EdgeForm modules showcase my individual contributions; separately developed team interfaces are not included. Historical experiment metrics are identified as such, and course datasets, private recordings, model weights and proprietary SDK libraries are not redistributed. Individual project pages describe any specialized dependencies.

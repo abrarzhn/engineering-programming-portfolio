@@ -15,6 +15,10 @@ I developed and deployed the core computer vision system for EdgeForm on a Qualc
 
 The 2026 final project report records matched board runs of fixed and Guarded scheduling on two natural input recordings. The throughput gain depends on input and workload. The complete system's historical event-replay F1 was 0.933 for completed repetitions and 0.800 for incomplete attempts. These are historical regression clips rather than a new blinded test.
 
+![Measured matched-run throughput and detector counts](../assets/edgeform-benchmark.svg)
+
+[Historical performance CSV](results/scheduler_benchmark.csv) · [Interactive-in-terminal movement demonstration](demo.py)
+
 ## Portable checks
 
 From this directory, run:
