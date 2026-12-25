@@ -1,5 +1,7 @@
 # Applied AI & Engineering Programming Portfolio
 
+[![Portable verification](https://github.com/abrarzhn/engineering-programming-portfolio/actions/workflows/verify.yml/badge.svg)](https://github.com/abrarzhn/engineering-programming-portfolio/actions/workflows/verify.yml)
+
 Mohammad Abrar Zahin | KAIST, Electrical Engineering & Business and Technology Management
 
 I develop technical systems that connect machine learning, physical hardware and analytical decision-making. This portfolio brings together selected implementations from my KAIST projects and their measured results.
@@ -45,7 +47,7 @@ python -m pip install -r requirements-review.txt
 python scripts/verify.py
 ```
 
-The suite passed 39 regression tests, reproduced all archived timing statistics and checked the optics calculations. It also illustrates personalized movement feedback using synthetic pose traces. It requires neither a physical board nor the original training datasets.
+The suite passed 39 regression tests locally and in GitHub Actions, reproduced all archived timing statistics and checked the optics calculations. It also illustrates personalized movement feedback using synthetic pose traces. It requires neither a physical board nor the original training datasets.
 
 ## Implementation scope
 
