@@ -11,9 +11,11 @@ I develop technical systems that connect machine learning, physical hardware and
 | Project | Result | Explore |
 |---|---|---|
 | EdgeForm computer vision | 2.17× squat-processing throughput; 79.94% fewer detector calls across two recordings | [Source and benchmark](edge-ai/README.md) |
+| Embedded LLM deployment | Quantized SmolLM2 on RUBIK Pi 3; 68 original profiles reveal ~187 ms and ~335 ms prefill steps | [Model conversion, timing audit and data](llm-prefill/README.md) |
 | Qualcomm HTP inference | 1.89 ms average latency, 359.03 inferences/s on physical RUBIK Pi 3 | [Profiling code and original timing traces](hardware-benchmark/README.md) |
-| Computational imaging | U-Net reconstruction reached 25.17 dB PSNR vs 23.85 dB Wiener filtering | [Notebook](imaging/README.md) |
+| Computational imaging | U-Net reconstruction reached 25.17 dB PSNR vs 23.85 dB Wiener; measured PSF and 3,000-step training trace | [Code, measurements and runnable restoration](imaging/README.md) |
 | VR optics | Calibrated binocular projection and radial distortion correction | [Projection geometry](imaging/vr_optics.py) |
+| Tuition and earnings modelling | 1,360 US institutions; robust and clustered inference, matched held-out validation | [Real data, analysis and independent audit](tuition-earnings/README.md) |
 | Wage panel analysis | 15,766 validated person-year observations; pooled and within-person estimates | [Python analysis](econometrics/README.md) |
 | Credit-account modelling | Compared binary-choice and censored/selection models using 9,000 accounts | [Model implementation](econometrics/credit-models/README.md) |
 | Semiconductor simulation | Scripted a complete 28 nm NMOS process/device simulation | [TCAD deck](semiconductor/28nm_nmos.in) |
@@ -40,6 +42,16 @@ I compiled and deployed a quantized Fashion-MNIST classifier, then verified the 
 
 The published profiler CSVs preserve all 300 NETRUN execution events. Run [audit_profiles.py](hardware-benchmark/audit_profiles.py) to recompute the latency and throughput statistics directly.
 
+## Quantized language model deployment
+
+![Measured prompt prefill behavior across two physical-device builds](assets/llm-ttft.svg)
+
+I investigated why small changes in prompt token count produce discrete latency increases. I prepared the model, remapped ONNX cache and attention-mask tensors, compiled a Qualcomm HTP context, deployed it and profiled both builds. The [embedded LLM case study](llm-prefill/README.md) contains 68 original Genie profiles, selected deployment code and a standalone audit that verifies every profile hash and reproduces all 22 experimental conditions.
+
+## Computational imaging and data analysis
+
+[Measured camera PSF and GPU training trace](imaging/README.md) support the optics work, alongside a new runnable restoration demonstration. The [tuition and earnings study](tuition-earnings/README.md) publishes original Python modelling code, public institutional data, results and an independent QR-based regression audit. The study is team work and its estimates are associational, not causal.
+
 ## Run the portable verification suite
 
 ```bash
@@ -47,7 +59,7 @@ python -m pip install -r requirements-review.txt
 python scripts/verify.py
 ```
 
-The suite passed 39 regression tests locally and in GitHub Actions, reproduced all archived timing statistics and checked the optics calculations. It also illustrates personalized movement feedback using synthetic pose traces. It requires neither a physical board nor the original training datasets.
+The suite exercises 47 regression tests and 155 independent real-data numerical checks. It recomputes the archived hardware timing statistics, verifies the original LLM profiling records, checks measured optical artifacts and evaluates analytical code. It also includes explicitly labeled synthetic demonstrations. No physical board, original camera images, proprietary SDK or training weights are required.
 
 ## Implementation scope
 

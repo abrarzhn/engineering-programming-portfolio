@@ -1,0 +1,12 @@
+step,n,public,private
+All institutions,6272,2047,1900
+Public or private nonprofit,3947,2047,1900
+Predominantly bachelor's granting,1802,595,1207
+Currently operating,1792,595,1197
+Current undergraduate enrollment ≥100,1666,593,1073
+No observed sector switch,1653,588,1065
+One campus proxy per known OPEID6,1579,539,1040
+Valid positive earnings,1520,532,988
+Valid positive historical tuition,1461,501,960
+Complete controls,1362,474,888
+Exclude singleton states,1360,472,888

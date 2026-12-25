@@ -1,2 +1,4 @@
-# Dependencies for the portable verification suite.
+# Portable CPU verification (no board, GPU, or proprietary dependencies).
 numpy>=1.26
+scipy>=1.11
+pandas>=2.0
