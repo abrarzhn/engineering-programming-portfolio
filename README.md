@@ -8,13 +8,13 @@ I develop technical systems that connect machine learning, physical hardware and
 
 | Project | Result | Explore |
 |---|---|---|
-| EdgeForm computer vision | 2.17× squat-processing throughput; 79.94% fewer detector calls across two recordings | [Source and benchmark](edge-ai/) |
-| Qualcomm HTP inference | 1.89 ms average latency, 359.03 inferences/s on physical RUBIK Pi 3 | [Profiling code and original timing traces](hardware-benchmark/) |
-| Computational imaging | U-Net reconstruction reached 25.17 dB PSNR vs 23.85 dB Wiener filtering | [Notebook](imaging/) |
+| EdgeForm computer vision | 2.17× squat-processing throughput; 79.94% fewer detector calls across two recordings | [Source and benchmark](edge-ai/README.md) |
+| Qualcomm HTP inference | 1.89 ms average latency, 359.03 inferences/s on physical RUBIK Pi 3 | [Profiling code and original timing traces](hardware-benchmark/README.md) |
+| Computational imaging | U-Net reconstruction reached 25.17 dB PSNR vs 23.85 dB Wiener filtering | [Notebook](imaging/README.md) |
 | VR optics | Calibrated binocular projection and radial distortion correction | [Projection geometry](imaging/vr_optics.py) |
-| Wage panel analysis | 15,766 validated person-year observations; pooled and within-person estimates | [Python analysis](econometrics/) |
-| Credit-account modelling | Compared binary-choice and censored/selection models using 9,000 accounts | [Model implementation](econometrics/credit-models/) |
-| Semiconductor simulation | Scripted a complete 28 nm NMOS process/device simulation | [TCAD deck](semiconductor/) |
+| Wage panel analysis | 15,766 validated person-year observations; pooled and within-person estimates | [Python analysis](econometrics/README.md) |
+| Credit-account modelling | Compared binary-choice and censored/selection models using 9,000 accounts | [Model implementation](econometrics/credit-models/README.md) |
+| Semiconductor simulation | Scripted a complete 28 nm NMOS process/device simulation | [TCAD deck](semiconductor/28nm_nmos.in) |
 
 ### Flagship project: industrial acoustic anomaly detection
 
